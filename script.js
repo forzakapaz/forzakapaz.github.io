@@ -1,14 +1,10 @@
-const WEBHOOK_URL = "https://discord.com/api/webhooks/1576201506632245342/7luMs6TGuCRJ7Z1FllyQN2nvAomaasayeg76-nb8cXZ7Jeu8m7Olvqo6nhjFf-498EFe";
 /* =====================================================
    FORZA KAPAZ — redaktə olunan məlumatlar
    ===================================================== */
 
-/* ---------- 1) DISCORD WEBHOOK (ərizələr bura gəlir) ----------
-   Discord → kanal → Kanal ayarları → İnteqrasiyalar → Webhooks →
-   "Yeni Webhook" → "Webhook URL-ni kopyala" və aşağıya, dırnaqların içinə yapışdırın.
-   DİQQƏT: sayt açıq olduğu üçün bu link hamıya görünür. Ona görə YALNIZ
-   bu forma üçün ayrıca kanal və webhook yaradın. Spam olarsa webhook-u silib yenisini yaradın. */
-const WEBHOOK_URL = "";   // ← buraya: "https://discord.com/api/webhooks/...."
+/* Discord webhook linki endi ayrıca config.js faylındadır. */
+const FK_VERSION = "v3";
+console.log("Forza Kapaz script", FK_VERSION);
 
 /* ---------- 2) OYUNLAR ----------
    Yeni oyun: blokları kopyalayıb siyahıya əlavə edin.
@@ -124,11 +120,13 @@ toast.addEventListener("click", () => toast.classList.remove("show"));
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
-  if (form.website.value) return;                                  // bot tələsi (gizli xana)
+  if (form.elements.website.value) return;                                  // bot tələsi (gizli xana)
   let ok = true;
   form.querySelectorAll("[required]").forEach(f => { const bad = !f.value.trim(); f.classList.toggle("invalid", bad); if (bad) ok = false; });
   if (!ok) return say("Zəhmət olmasa, bütün xanaları doldurun.", "err");
-  if (!WEBHOOK_URL) return say("Forma hələ qurulmayıb: script.js faylında WEBHOOK_URL yazın.", "err");
+  const url = (typeof WEBHOOK_URL === "string" ? WEBHOOK_URL : "").trim();
+  if (!url) return say("Link yoxdur: config.js faylında WEBHOOK_URL boşdur. [" + FK_VERSION + "]", "err");
+  if (!/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(url)) return say("Link səhv formatdadır: config.js-də yalnız Discord webhook linki olmalıdır. [" + FK_VERSION + "]", "err");
 
   let last = 0; try { last = +localStorage.getItem("fk_last") || 0; } catch {}
   if (Date.now() - last < 60000) return say("Ərizə artıq göndərilib. Bir az gözləyin.", "err");
@@ -154,7 +152,7 @@ form.addEventListener("submit", async e => {
 
   btn.disabled = true; btn.textContent = "Göndərilir…";
   try {
-    const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     if (!r.ok) {
       console.error("Discord xətası:", r.status, await r.text().catch(() => ""));
       throw new Error(r.status === 404 || r.status === 401 ? "Webhook linki səhvdir və ya silinib." :
