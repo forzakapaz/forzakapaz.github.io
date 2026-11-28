@@ -19,6 +19,7 @@
   <nav class="menu" id="menu">
     <a href="#oyunlar">Oyunlar</a>
     <a href="#xeberler">Xəbərlər</a>
+    <a href="#atributika">Atributika</a>
     <a href="#qebul" class="btn-nav">Qəbul</a>
   </nav>
 </header>
@@ -78,6 +79,18 @@
   <div class="news" id="news"></div>
 </section>
 
+<!-- ATRİBUTİKA (gələcək bölmə) -->
+<section class="section" id="atributika">
+  <h2>Atributika</h2>
+  <p class="sub">Tribunanın rəngləri sizinlə olacaq. Bölmə tezliklə açılır.</p>
+  <div class="shop">
+    <article><span class="ico">🧣</span><h3>Şərf</h3><p>Sarı-mavi klub şərfi</p><em>Tezliklə</em></article>
+    <article><span class="ico">👕</span><h3>Forma</h3><p>Azarkeş formaları</p><em>Tezliklə</em></article>
+    <article><span class="ico">🏷️</span><h3>Stikerlər</h3><p>Forza Kapaz stiker dəsti</p><em>Tezliklə</em></article>
+    <article><span class="ico">🚩</span><h3>Bayraq</h3><p>Tribuna bayraqları</p><em>Tezliklə</em></article>
+  </div>
+</section>
+
 <!-- DƏYƏRLƏR -->
 <section class="section values">
   <h2>Biz kimik?</h2>
@@ -96,41 +109,25 @@
   <h2>Qəbul</h2>
   <p class="sub">Forza Kapaz-a qoşulmaq istəyirsən? Ərizəni doldur, biz səninlə əlaqə saxlayacağıq.</p>
   <form class="form" id="form" novalidate>
-    <label>Adın
-      <input type="text" name="ad" required maxlength="60" autocomplete="given-name" placeholder="Məs.: Elvin">
+    <label>Ad və soyad
+      <input type="text" name="ad" required maxlength="80" autocomplete="name" placeholder="Məs.: Elvin Əliyev">
     </label>
-    <label>Yaşın
+    <label>Yaş
       <input type="number" name="yas" min="6" max="99" required placeholder="13">
     </label>
-    <label>Oyunlara nə qədər tez-tez gələ bilərsən?
+    <label>Oyunlara nə qədər tez-tez gedə bilərsən?
       <select name="tezlik" required>
         <option value="">Seç…</option>
-        <option>Hər ev oyununa</option>
-        <option>Ayda bir neçə dəfə</option>
-        <option>Ayda bir dəfə</option>
-        <option>Nadir hallarda, amma ürəyim Kəpəzlədir</option>
+        <option>Hər oyun</option>
+        <option>Çox vaxt</option>
+        <option>Bəzən</option>
       </select>
     </label>
-    <label>Əlaqə (Telegram, Instagram və ya valideynin nömrəsi)
-      <input type="text" name="elaqe" required maxlength="80" placeholder="@istifadeci_adi">
+    <label>Əlaqə (telefon nömrəsi və ya Telegram)
+      <input type="text" name="elaqe" required maxlength="80" placeholder="+994 50 000 00 00 və ya @istifadeci_adi">
     </label>
-
-    <label class="full">Tribunada hansı rolu seçərdin?
-      <select name="rol" required>
-        <option value="">Seç…</option>
-        <option>Barabançı (nağara)</option>
-        <option>Adi azarkeş</option>
-        <option>Bayraqçı (flaq)</option>
-        <option>Mahnı başçısı (tribunanı səsləndirən)</option>
-        <option>Koreoqrafiya və pankart hazırlayan</option>
-        <option>Foto / video çəkən</option>
-        <option>Səfər oyunlarını təşkil edən</option>
-      </select>
-    </label>
-
-    <label class="check full">
-      <input type="checkbox" name="razi" required>
-      <span>Məlumatlarımın yalnız klubə qəbul üçün istifadə olunmasına razıyam. 16 yaşdan kiçiksənsə, valideynlə razılaşdır.</span>
+    <label class="full">Forza Kapaz-a niyə qoşulmaq istəyirsən?
+      <textarea name="niye" rows="4" maxlength="800" required placeholder="Qısa yaz, ürəkdən yaz"></textarea>
     </label>
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -145,6 +142,11 @@
   <p>© <span id="year"></span> Forza Kapaz. Rəsmi olmayan azarkeş klubu.</p>
   <p class="mini">Kəpəz PFK ilə əlaqəli deyil · Azarkeşlərdən azarkeşlərə</p>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="toast-ico">🏆</div>
+  <div class="toast-text"><b>Təşəkkürlər!</b><span>Anketiniz göndərildi</span><small>Forza Kapaz! 💛💙</small></div>
+</div>
 
 <script src="script.js"></script>
 </body>

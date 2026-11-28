@@ -2,92 +2,83 @@
    FORZA KAPAZ — redaktə olunan məlumatlar
    ===================================================== */
 
-/* ---------- 1) OYUNLAR ----------
-   Yeni oyun əlavə etmək üçün aşağıdakı bloku kopyalayıb
-   siyahının sonuna (vergüllə) yapışdırın.
-   date formatı: "İL-AY-GÜN SAAT:DƏQİQƏ"  (məs. 2026-12-06T17:00)
-   home: true  → Kapaz evdə oynayır, false → səfərdə  */
+/* ---------- 1) DISCORD WEBHOOK (ərizələr bura gəlir) ----------
+   Discord → kanal → Kanal ayarları → İnteqrasiyalar → Webhooks →
+   "Yeni Webhook" → "Webhook URL-ni kopyala" və aşağıya, dırnaqların içinə yapışdırın.
+   DİQQƏT: sayt açıq olduğu üçün bu link hamıya görünür. Ona görə YALNIZ
+   bu forma üçün ayrıca kanal və webhook yaradın. Spam olarsa webhook-u silib yenisini yaradın. */
+const WEBHOOK_URL = "";   // ← buraya: "https://discord.com/api/webhooks/...."
+
+/* ---------- 2) OYUNLAR ----------
+   Yeni oyun: blokları kopyalayıb siyahıya əlavə edin.
+   date: "İL-AY-GÜNTSAAT:DƏQİQƏ:00+04:00"  (+04:00 = Bakı vaxtı)
+   home: true → Kəpəz evdə, false → səfərdə
+   Tarix hələ bəlli deyilsə: date əvəzinə  tbc: "yazı"  qoyun,
+   məs.  tbc: "2027 · tarix elan olunacaq"   */
 const MATCHES = [
-  {
-    date: "2026-12-06T17:00",
-    league: "Premyer Liqa",
-    opponent: "Rəqib komanda 1",     // ← rəqibin adını yazın
-    home: true,
-    stadium: "Gəncə şəhər stadionu",
-    ticket: ""                        // bilet linki (boş qala bilər)
-  },
-  {
-    date: "2026-12-13T15:00",
-    league: "Premyer Liqa",
-    opponent: "Rəqib komanda 2",
-    home: false,
-    stadium: "Səfər oyunu",
-    ticket: ""
-  },
-  {
-    date: "2026-12-20T16:30",
-    league: "Azərbaycan Kuboku",
-    opponent: "Rəqib komanda 3",
-    home: true,
-    stadium: "Gəncə şəhər stadionu",
-    ticket: ""
-  }
+  { date: "2026-12-06T14:30:00+04:00", league: "Premyer Liqa · XIV tur", opponent: "Şamaxı",
+    home: false, stadium: "Şamaxı şəhər stadionu" },
+  { tbc: "11–12 dekabr · dəqiqləşdirilir", time: "16:30", league: "Premyer Liqa · XV tur", opponent: "Qəbələ",
+    home: false, stadium: "Qəbələ şəhər stadionu" },
+  { date: "2026-12-22T19:00:00+04:00", league: "Premyer Liqa · XVI tur", opponent: "Sumqayıt",
+    home: false, stadium: "Sumqayıt şəhər stadionu" },
+  { tbc: "22–24 yanvar 2027 · dəqiqləşdirilir", league: "Premyer Liqa · XVII tur", opponent: "Araz-Naxçıvan",
+    home: true, stadium: "Gəncə Şəhər Stadionu" },
+  { tbc: "Tarix elan olunacaq", league: "Premyer Liqa · Qərb derbisi", opponent: "Turan Tovuz",
+    home: true, stadium: "Gəncə Şəhər Stadionu" },
+  { tbc: "Tarix elan olunacaq", league: "Premyer Liqa", opponent: "Neftçi",
+    home: true, stadium: "Gəncə Şəhər Stadionu" },
+  { tbc: "Tarix elan olunacaq", league: "Premyer Liqa", opponent: "Qarabağ",
+    home: false, stadium: "Stadion elan olunacaq" }
 ];
 
-/* ---------- 2) XƏBƏRLƏR ----------
-   Yeni xəbər üçün bu şablonu kopyalayıb siyahının
-   ƏN YUXARISINA yapışdırın (yeni xəbər birinci görünsün):
-
+/* ---------- 3) XƏBƏRLƏR ----------
+   Yeni xəbər üçün bu şablonu siyahının ƏN YUXARISINA yapışdırın:
    {
      title: "Xəbərin başlığı",
      date: "28 Noyabr 2026",
-     image: "img/xeber1.jpg",      // şəkli img qovluğuna atın
-     text: "Xəbərin qısa mətni burada yazılır."
+     image: "img/xeber1.jpg",
+     text: "Xəbərin qısa mətni."
    },
 */
 const NEWS = [
-  {
-    title: "Forza Kapaz saytı açıldı!",
-    date: "28 Noyabr 2026",
-    image: "img/logo.png",
-    text: "Azarkeş klubumuzun rəsmi səhifəsi fəaliyyətə başladı. Oyunlar, xəbərlər və qəbul — hamısı burada."
-  },
-  {
-    title: "Üzvlərin qəbulu başladı",
-    date: "28 Noyabr 2026",
-    image: "img/logo.png",
-    text: "Kapazı ürəkdən sevənləri sıralarımıza gözləyirik. “Qəbul” bölməsində ərizəni doldurun."
-  }
+  { title: "Forza Kapaz saytı açıldı!", date: "28 Noyabr 2026", image: "img/logo.png",
+    text: "Azarkeş klubumuzun səhifəsi fəaliyyətə başladı. Oyunlar, xəbərlər və qəbul — hamısı burada." },
+  { title: "Üzvlərin qəbulu başladı", date: "28 Noyabr 2026", image: "img/logo.png",
+    text: "Kəpəzi ürəkdən sevənləri sıralarımıza gözləyirik. “Qəbul” bölməsində ərizəni doldurun." }
 ];
-
-/* ---------- 3) ƏRİZƏ FORMASI ----------
-   Pulsuz qəbul üçün formspree.io-da qeydiyyatdan keçin,
-   verilən linki bura yazın. Boş qalsa, ərizə e-poçt proqramında açılır. */
-const FORM_URL = "";                       // məs.: "https://formspree.io/f/xxxxxxx"
-const FORM_EMAIL = "forzakapaz@gmail.com"; // ← öz e-poçtunuzu yazın
 
 /* =====================================================
    Aşağıdakı hissəyə toxunmaq lazım deyil
    ===================================================== */
 const AZ_MONTHS = ["Yanvar","Fevral","Mart","Aprel","May","İyun","İyul","Avqust","Sentyabr","Oktyabr","Noyabr","Dekabr"];
-const AZ_DAYS = ["Bazar","B.e.","Ç.a.","Çərşənbə","C.a.","Cümə","Şənbə"];
+const AZ_DAYS = ["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad = n => String(n).padStart(2, "0");
 
-/* Oyunlar */
-const upcoming = MATCHES.filter(m => new Date(m.date) > new Date()).sort((a, b) => new Date(a.date) - new Date(b.date));
+/* Oyunlar: əvvəl tarixi bəlli olanlar, sonra tarixi gözlənilənlər */
+const dated = MATCHES.filter(m => m.date && new Date(m.date) > new Date()).sort((a, b) => new Date(a.date) - new Date(b.date));
+const pending = MATCHES.filter(m => !m.date && m.tbc);
 const matchesEl = document.getElementById("matches");
-matchesEl.innerHTML = upcoming.length ? upcoming.map(m => {
-  const d = new Date(m.date);
-  const kapaz = `<div class="team"><div class="crest">K</div><b>Kapaz</b></div>`;
+
+function matchCard(m) {
+  let when, time;
+  if (m.date) {               // tarix və saat birbaşa sətirdən oxunur (Bakı vaxtı)
+    const [y, mo, d] = m.date.slice(0, 10).split("-").map(Number);
+    when = `${d} ${AZ_MONTHS[mo - 1]}, ${AZ_DAYS[new Date(y, mo - 1, d).getDay()]}`;
+    time = m.date.slice(11, 16);
+  } else { when = m.tbc; time = m.time || "Vaxt elan olunacaq"; }
+  const kapaz = `<div class="team"><div class="crest">K</div><b>Kəpəz</b></div>`;
   const opp = `<div class="team"><div class="crest opp">${esc(m.opponent.trim().charAt(0).toUpperCase())}</div><b>${esc(m.opponent)}</b></div>`;
-  return `<article class="match">
+  return `<article class="match${m.date ? "" : " tbc"}">
     <div class="match-top"><span>${esc(m.league)}</span><em>${m.home ? "EVDƏ" : "SƏFƏRDƏ"}</em></div>
     <div class="match-body">${m.home ? kapaz : opp}<span class="vs">VS</span>${m.home ? opp : kapaz}</div>
-    <div class="match-foot"><span>📅 ${d.getDate()} ${AZ_MONTHS[d.getMonth()]}, ${AZ_DAYS[d.getDay()]}</span><span>⏰ ${pad(d.getHours())}:${pad(d.getMinutes())}</span></div>
-    <div class="match-foot" style="border:0;padding-top:0"><span>📍 ${esc(m.stadium)}</span>${m.ticket ? `<a href="${esc(m.ticket)}" target="_blank" rel="noopener"><b>Bilet →</b></a>` : ""}</div>
+    <div class="match-foot"><span>📅 ${esc(when)}</span><span>⏰ ${esc(time)}</span></div>
+    <div class="match-foot" style="border:0;padding-top:0"><span>📍 ${esc(m.stadium)}</span>${m.ticket ? `<a href="${esc(m.ticket)}" target="_blank" rel="noopener"><b>Bilet</b></a>` : ""}</div>
   </article>`;
-}).join("") : `<p class="sub">Yaxın oyunlar tezliklə əlavə olunacaq. Bizi izləyin!</p>`;
+}
+const all = [...dated, ...pending];
+matchesEl.innerHTML = all.length ? all.map(matchCard).join("") : `<p class="sub">Yaxın oyunlar tezliklə əlavə olunacaq. Bizi izləyin!</p>`;
 
 /* Xəbərlər */
 document.getElementById("news").innerHTML = NEWS.map(n => `
@@ -96,46 +87,82 @@ document.getElementById("news").innerHTML = NEWS.map(n => `
     <div class="post-body"><time>${esc(n.date)}</time><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></div>
   </article>`).join("");
 
-/* Geri sayım */
-const next = upcoming[0];
+/* Geri sayım — ən yaxın tarixi bəlli olan oyuna */
+const next = dated[0];
 if (next) {
-  document.getElementById("cd-match").textContent = "Kapaz — " + next.opponent;
+  document.getElementById("cd-match").textContent = (next.home ? "Kəpəz — " + next.opponent : next.opponent + " — Kəpəz");
+  const target = new Date(next.date).getTime();
+  const set = (id, v) => document.getElementById(id).textContent = v;
   const tick = () => {
-    let diff = Math.max(0, new Date(next.date) - new Date());
-    const set = (id, v) => document.getElementById(id).textContent = v;
+    const diff = Math.max(0, target - Date.now());
     set("cd-d", Math.floor(diff / 864e5)); set("cd-h", pad(Math.floor(diff % 864e5 / 36e5)));
     set("cd-m", pad(Math.floor(diff % 36e5 / 6e4))); set("cd-s", pad(Math.floor(diff % 6e4 / 1e3)));
+    if (diff === 0) location.reload();   // oyun başlayanda növbəti oyuna keçir
   };
   tick(); setInterval(tick, 1000);
 } else document.querySelector(".countdown-wrap").hidden = true;
 
 /* Menyu */
 const burger = document.getElementById("burger"), menu = document.getElementById("menu");
-burger.addEventListener("click", () => {
-  const open = menu.classList.toggle("open");
-  burger.setAttribute("aria-expanded", open);
-});
+burger.addEventListener("click", () => { const open = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", open); });
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); }));
 addEventListener("scroll", () => document.getElementById("nav").classList.toggle("scrolled", scrollY > 20));
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* Forma */
-const form = document.getElementById("form"), note = document.getElementById("form-note");
+/* ---------- Qəbul formu → Discord ---------- */
+const form = document.getElementById("form"), note = document.getElementById("form-note"), btn = form.querySelector("button[type=submit]");
+const toast = document.getElementById("toast");
+const say = (txt, cls) => { note.className = "note full " + cls; note.textContent = txt; };
+const clip = (s, n) => (String(s || "").trim().slice(0, n)) || "—";
+let toastTimer;
+function showToast() {
+  toast.classList.add("show"); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 6000);
+}
+toast.addEventListener("click", () => toast.classList.remove("show"));
+
 form.addEventListener("submit", async e => {
   e.preventDefault();
+  if (form.website.value) return;                                  // bot tələsi (gizli xana)
   let ok = true;
   form.querySelectorAll("[required]").forEach(f => { const bad = !f.value.trim(); f.classList.toggle("invalid", bad); if (bad) ok = false; });
-  if (!ok) { note.className = "note full err"; note.textContent = "Zəhmət olmasa, bütün vacib xanaları doldurun."; return; }
-  const data = Object.fromEntries(new FormData(form));
-  if (FORM_URL) {
-    try {
-      const r = await fetch(FORM_URL, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) });
-      if (!r.ok) throw 0;
-      form.reset(); note.className = "note full ok"; note.textContent = "Ərizən göndərildi! Tezliklə səninlə əlaqə saxlayacağıq. Forza Kapaz! 💛💙";
-    } catch { note.className = "note full err"; note.textContent = "Xəta baş verdi. Bir az sonra yenidən cəhd edin."; }
-  } else {
-    const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n");
-    location.href = `mailto:${FORM_EMAIL}?subject=${encodeURIComponent("Forza Kapaz — yeni ərizə")}&body=${encodeURIComponent(body)}`;
-    note.className = "note full ok"; note.textContent = "E-poçt proqramı açılır — ərizəni göndərməyi unutma!";
-  }
+  if (!ok) return say("Zəhmət olmasa, bütün xanaları doldurun.", "err");
+  if (!WEBHOOK_URL) return say("Forma hələ qurulmayıb: script.js faylında WEBHOOK_URL yazın.", "err");
+
+  let last = 0; try { last = +localStorage.getItem("fk_last") || 0; } catch {}
+  if (Date.now() - last < 60000) return say("Ərizə artıq göndərilib. Bir az gözləyin.", "err");
+
+  const f = Object.fromEntries(new FormData(form));
+  const payload = {
+    username: "Forza Kapaz Qəbul",
+    allowed_mentions: { parse: [] },                               // @everyone və s. işləməsin
+    embeds: [{
+      title: "🧣 Yeni ərizə — Forza Kapaz",
+      color: 0xFFD500,
+      fields: [
+        { name: "👤 Ad və soyad", value: clip(f.ad, 80), inline: true },
+        { name: "🎂 Yaş", value: clip(f.yas, 3), inline: true },
+        { name: "🏟 Oyunlara gəlmə", value: clip(f.tezlik, 40), inline: true },
+        { name: "📲 Əlaqə", value: clip(f.elaqe, 80) },
+        { name: "💬 Niyə qoşulmaq istəyir?", value: clip(f.niye, 800) }
+      ],
+      footer: { text: "Forza Kapaz · Kəpəz PFK azarkeşləri" },
+      timestamp: new Date().toISOString()
+    }]
+  };
+
+  btn.disabled = true; btn.textContent = "Göndərilir…";
+  try {
+    const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    if (!r.ok) {
+      console.error("Discord xətası:", r.status, await r.text().catch(() => ""));
+      throw new Error(r.status === 404 || r.status === 401 ? "Webhook linki səhvdir və ya silinib." :
+                      r.status === 429 ? "Çox sorğu göndərilib, bir az gözləyin." : "Kod: " + r.status);
+    }
+    try { localStorage.setItem("fk_last", Date.now()); } catch {}
+    form.reset(); say("", "");
+    showToast();
+  } catch (err) {
+    say(err instanceof TypeError ? "Göndərmək alınmadı. İnterneti yoxla və yenidən cəhd et." : "Göndərmək alınmadı. " + err.message, "err");
+  } finally { btn.disabled = false; btn.textContent = "Ərizə göndər"; }
 });
