@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forza Kapaz — Kəpəz PFK azarkeş klubu</title>
+<meta name="description" content="Forza Kapaz — Kəpəz PFK azarkeşlərinin rəsmi olmayan klubu. Oyunlar, xəbərlər və qəbul.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#ana" class="brand"><img src="img/logo.png" alt="Forza Kapaz loqosu"><span>Forza Kapaz</span></a>
+  <button class="burger" id="burger" aria-label="Menyunu aç" aria-expanded="false"><i></i><i></i><i></i></button>
+  <nav class="menu" id="menu">
+    <a href="#oyunlar">Oyunlar</a>
+    <a href="#xeberler">Xəbərlər</a>
+    <a href="#qebul" class="btn-nav">Qəbul</a>
+  </nav>
+</header>
+
+<main>
+<!-- ANA SƏHİFƏ -->
+<section class="hero" id="ana">
+  <div class="hero-text">
+    <p class="tag">Gəncə · Kəpəz PFK azarkeşləri</p>
+    <h1>Tribunada<br>sarı-mavi<br>səs olun!</h1>
+    <p class="lead">Forza Kapaz — Kəpəzin hər oyununda yanında olan yeni azarkeş ailəsi. Birlikdə səsləndirək, birlikdə sevinək.</p>
+    <div class="cta">
+      <a href="#qebul" class="btn btn-yellow">Kluba qoşul</a>
+      <a href="#oyunlar" class="btn btn-ghost">Növbəti oyun</a>
+    </div>
+  </div>
+  <div class="hero-logo">
+    <div class="ring"></div>
+    <img src="img/logo.png" alt="Forza Kapaz — azarkeş loqosu">
+  </div>
+</section>
+
+<div class="scarf" aria-hidden="true"></div>
+
+<!-- SAYĞAC -->
+<section class="countdown-wrap">
+  <div class="countdown" id="countdown">
+    <div class="cd-title">Növbəti oyuna qalıb: <b id="cd-match">—</b></div>
+    <div class="cd-boxes">
+      <div><span id="cd-d">0</span><small>gün</small></div>
+      <div><span id="cd-h">0</span><small>saat</small></div>
+      <div><span id="cd-m">0</span><small>dəq</small></div>
+      <div><span id="cd-s">0</span><small>san</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- OYUNLAR -->
+<section class="section" id="oyunlar">
+  <h2>Oyunlar</h2>
+  <p class="sub">Kəpəz PFK-nın qarşıdakı matçları. Bilet kimi kart — tribunada görüşərik.</p>
+  <div class="matches" id="matches"></div>
+</section>
+
+<!-- AZARKEŞ SAYI -->
+<section class="stats">
+  <div><b>11+1</b><span>Meydanda 11, tribunada biz</span></div>
+  <div><b>90+</b><span>Dəqiqə fasiləsiz dəstək</span></div>
+  <div><b>2</b><span>Rəng: sarı və mavi</span></div>
+  <div><b>1</b><span>Eşq: Kəpəz</span></div>
+</section>
+
+<!-- XƏBƏRLƏR -->
+<section class="section" id="xeberler">
+  <h2>Xəbərlər</h2>
+  <p class="sub">Klubdan və Kəpəzdən son yeniliklər.</p>
+  <div class="news" id="news"></div>
+</section>
+
+<!-- DƏYƏRLƏR -->
+<section class="section values">
+  <h2>Biz kimik?</h2>
+  <div class="vgrid">
+    <article><span class="ico">📣</span><h3>Səs</h3><p>Oyun boyu dayanmayan dəstək, mahnılar və koreoqrafiya.</p></article>
+    <article><span class="ico">🧣</span><h3>Şərf</h3><p>Sarı-mavi şərf — bizim kimliyimiz. Hər kəs onu fəxrlə taxır.</p></article>
+    <article><span class="ico">🤝</span><h3>Dostluq</h3><p>Tribunada tanış olub, həyat boyu dost qalanlar.</p></article>
+    <article><span class="ico">✈️</span><h3>Səfərlər</h3><p>Kəpəz harada oynayırsa, biz də oradayıq.</p></article>
+  </div>
+</section>
+
+<div class="scarf" aria-hidden="true"></div>
+
+<!-- QƏBUL -->
+<section class="section" id="qebul">
+  <h2>Qəbul</h2>
+  <p class="sub">Forza Kapaz-a qoşulmaq istəyirsən? Ərizəni doldur, biz səninlə əlaqə saxlayacağıq.</p>
+  <form class="form" id="form" novalidate>
+    <label>Adın
+      <input type="text" name="ad" required maxlength="60" autocomplete="given-name" placeholder="Məs.: Elvin">
+    </label>
+    <label>Yaşın
+      <input type="number" name="yas" min="6" max="99" required placeholder="13">
+    </label>
+    <label>Oyunlara nə qədər tez-tez gələ bilərsən?
+      <select name="tezlik" required>
+        <option value="">Seç…</option>
+        <option>Hər ev oyununa</option>
+        <option>Ayda bir neçə dəfə</option>
+        <option>Ayda bir dəfə</option>
+        <option>Nadir hallarda, amma ürəyim Kəpəzlədir</option>
+      </select>
+    </label>
+    <label>Əlaqə (Telegram, Instagram və ya valideynin nömrəsi)
+      <input type="text" name="elaqe" required maxlength="80" placeholder="@istifadeci_adi">
+    </label>
+
+    <label class="full">Tribunada hansı rolu seçərdin?
+      <select name="rol" required>
+        <option value="">Seç…</option>
+        <option>Barabançı (nağara)</option>
+        <option>Adi azarkeş</option>
+        <option>Bayraqçı (flaq)</option>
+        <option>Mahnı başçısı (tribunanı səsləndirən)</option>
+        <option>Koreoqrafiya və pankart hazırlayan</option>
+        <option>Foto / video çəkən</option>
+        <option>Səfər oyunlarını təşkil edən</option>
+      </select>
+    </label>
+
+    <label class="check full">
+      <input type="checkbox" name="razi" required>
+      <span>Məlumatlarımın yalnız klubə qəbul üçün istifadə olunmasına razıyam. 16 yaşdan kiçiksənsə, valideynlə razılaşdır.</span>
+    </label>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button type="submit" class="btn btn-yellow full">Ərizə göndər</button>
+    <p class="note full" id="form-note" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer class="footer">
+  <img src="img/logo.png" alt="">
+  <p>© <span id="year"></span> Forza Kapaz. Rəsmi olmayan azarkeş klubu.</p>
+  <p class="mini">Kəpəz PFK ilə əlaqəli deyil · Azarkeşlərdən azarkeşlərə</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
